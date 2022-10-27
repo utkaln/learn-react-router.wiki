@@ -30,3 +30,35 @@ const Home = () => {
   );
 };
 ```
+
+## Build Shared Components
+- Define App.js with definition of all the routes. In this example `SharedLayout` has the components that will repeat in every page
+```js
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<SharedLayout />}>
+          <Route index element={<Home />} />
+          <Route path="*" element={<Error />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+```
+
+- Define the contents of the `SharedLayout` as follows:
+```js
+const SharedLayout = () => {
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+    </>
+  );
+};
+
+```
+- The index page is the one that gets loaded with no page request in the browser
+

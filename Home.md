@@ -115,3 +115,55 @@ const SharedLayout = () => {
     );
   };
   ```
+
+## useNavigate to navigate to another page as alternative to Link
+```js
+const Login = ({ setUser }) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!name || !email) return;
+    setUser({ name: name, email: email });
+    navigate("/userinfo");
+  };
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  return (
+    <section>
+      <form className="form" onSubmit={handleSubmit}>
+        <h5>Login</h5>
+        <div className="form-row">
+          <label htmlFor="username" className="form-label">
+            User Name
+          </label>
+          <input
+            type="text"
+            className="form-input"
+            id="username"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div className="form-row">
+          <label htmlFor="email" className="form-label">
+            Email
+          </label>
+          <input
+            type="text"
+            id="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="form-row">
+          <button type="submit" className="btn">
+            Submit
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+};
+```
